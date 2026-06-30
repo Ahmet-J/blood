@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="so" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>DhiigBank Ultra | Badbaadi Nolosha Hadda</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome 6 Pro -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <!-- Swiper Slider -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      background-color: #fafafa;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    
+    .gradient-ultra {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 30%, #991b1b 60%, #7f1d1d 80%, #450a0a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .glass-ultra {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+    
+    .card-ultra {
+      transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .card-ultra:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 40px 80px -20px rgba(220, 38, 38, 0.25);
+    }
+    
+    .live-pulse-ultra {
+      animation: livePulseUltra 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes livePulseUltra {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); }
+      50% { opacity: 0.7; transform: scale(1.08); box-shadow: 0 0 0 15px rgba(220, 38, 38, 0); }
+    }
+    
+    .float-3d-ultra {
+      animation: float3DUltra 8s ease-in-out infinite;
+    }
+    @keyframes float3DUltra {
+      0%, 100% { transform: translateY(0px) rotateY(0deg) rotateX(0deg); }
+      30% { transform: translateY(-20px) rotateY(5deg) rotateX(3deg); }
+      60% { transform: translateY(-8px) rotateY(-3deg) rotateX(-2deg); }
+      80% { transform: translateY(-25px) rotateY(2deg) rotateX(1deg); }
+    }
+    
+    .glow-ultra {
+      box-shadow: 0 0 50px rgba(220, 38, 38, 0.35), 0 0 100px rgba(220, 38, 38, 0.15), 0 0 150px rgba(220, 38, 38, 0.05);
+    }
+    
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #fef2f2; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#dc2626, #991b1b); border-radius: 10px; }
+    
+    .swiper-button-next, .swiper-button-prev {
+      color: #dc2626 !important;
+      background: white;
+      width: 50px !important;
+      height: 50px !important;
+      border-radius: 50%;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+    .swiper-pagination-bullet-active {
+      background: #dc2626 !important;
+    }
+    
+    .particle-bg {
+      background-image: radial-gradient(circle at 20% 30%, rgba(220,38,38,0.04) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(239,68,68,0.03) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 50%, rgba(248,113,113,0.02) 0%, transparent 60%);
+    }
+
+    /* Mobile menu */
+    #mobile-menu {
+      transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    }
+    .mobile-menu-hidden {
+      transform: translateX(100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .mobile-menu-visible {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      transition: opacity 0.3s ease-in-out;
+    }
+    
+    /* Active nav link */
+    .nav-link.active {
+      color: #dc2626;
+      background-color: #fef2f2;
+    }
+    
+    /* Counter animation */
+    .counter {
+      transition: all 0.1s ease-out;
+    }
+    
+    /* Toast notification */
+    .toast {
+      animation: slideInRight 0.4s ease-out, fadeOut 0.4s ease-in 2.6s forwards;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; display: none; }
+    }
+  </style>
+</head>
+<body class="antialiased text-gray-800 particle-bg">
+
+  <!-- ========== TOAST NOTIFICATION ========== -->
+  <div id="toast" class="fixed top-24 right-4 z-[100] hidden bg-white rounded-2xl shadow-2xl border border-gray-200 p-4 max-w-sm toast">
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+        <i class="fas fa-check text-green-600"></i>
+      </div>
+      <div>
+        <p class="font-bold text-gray-900 text-sm">Waad ku mahadsantahay!</p>
+        <p class="text-xs text-gray-500 mt-1" id="toast-message">Ballankaaga waa la qabtay.</p>
+      </div>
+      <button onclick="hideToast()" class="text-gray-400 hover:text-gray-600 ml-2">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== APPOINTMENT MODAL ========== -->
+  <div id="appointment-modal" class="fixed inset-0 z-[90] flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm modal-overlay" onclick="closeModal()"></div>
+    <div class="relative bg-white rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-8 z-10 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-extrabold text-gray-900 font-display">Ballan Deeq Dhiig</h3>
+        <button onclick="closeModal()" class="text-gray-400 hover:text-red-600 text-xl">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <form id="appointment-form" class="space-y-5" onsubmit="handleAppointment(event)">
+        <div>
+          <label class="block text-sm font-bold text-gray-700 mb-2">Magacaaga Buuxa</label>
+          <input type="text" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition" placeholder="Geli magacaaga">
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-gray-700 mb-2">Lambarka Telefoonka</label>
+          <input type="tel" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition" placeholder="Geli lambarkaaga">
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-gray-700 mb-2">Nooca Dhiigga</label>
+          <select required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition">
+            <option value="">Dooro nooca dhiigga</option>
+            <option value="O-">O-</option><option value="O+">O+</option><option value="A-">A-</option><option value="A+">A+</option>
+            <option value="B-">B-</option><option value="B+">B+</option><option value="AB-">AB-</option><option value="AB+">AB+</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-gray-700 mb-2">Xarunta Deeqaha</label>
+          <select required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition">
+            <option value="">Dooro xarun</option>
+            <option value="Cusbitaalka Guud - Muqdisho">Cusbitaalka Guud - Muqdisho</option>
+            <option value="Xarunta Degmada - Hargeysa">Xarunta Degmada - Hargeysa</option>
+            <option value="DhiigBank Center - Kismaayo">DhiigBank Center - Kismaayo</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-gray-700 mb-2">Taariikhda</label>
+          <input type="date" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition">
+        </div>
+        <button type="submit" class="w-full py-4 bg-gradient-to-r from-red-600 to-red-700 text-white font-extrabold rounded-xl hover:from-red-700 hover:to-red-800 transition shadow-xl shadow-red-300 text-lg">
+          <i class="fas fa-calendar-check mr-2"></i> Xaqiiji Ballanka
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== BLOOD TYPE CALCULATOR MODAL ========== -->
+  <div id="calculator-modal" class="fixed inset-0 z-[90] flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeCalculator()"></div>
+    <div class="relative bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 sm:p-8 z-10">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-extrabold text-gray-900 font-display">Xisaabiyaha Qaabilaadda</h3>
+        <button onclick="closeCalculator()" class="text-gray-400 hover:text-red-600 text-xl">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="space-y-5">
+        <div>
+          <label class="block text-sm font-bold text-gray-700 mb-2">Nooca Dhiiggaaga</label>
+          <select id="donor-blood-type" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition">
+            <option value="">Dooro nooca</option>
+            <option value="O-">O-</option><option value="O+">O+</option><option value="A-">A-</option><option value="A+">A+</option>
+            <option value="B-">B-</option><option value="B+">B+</option><option value="AB-">AB-</option><option value="AB+">AB+</option>
+          </select>
+        </div>
+        <button onclick="calculateCompatibility()" class="w-full py-3 bg-gradient-to-r from-red-600 to-red-700 text-white font-extrabold rounded-xl hover:from-red-700 hover:to-red-800 transition shadow-xl shadow-red-300">
+          <i class="fas fa-calculator mr-2"></i> Xisaabi
+        </button>
+        <div id="compatibility-result" class="hidden p-4 bg-red-50 rounded-2xl border border-red-200">
+          <p class="font-bold text-gray-900 mb-2">Natiijada:</p>
+          <p id="can-donate-to" class="text-sm text-gray-700 mb-1"></p>
+          <p id="can-receive-from" class="text-sm text-gray-700"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOP BAR ========== -->
+  <div class="bg-gradient-to-r from-gray-950 via-red-950 to-gray-950 text-white text-xs py-2.5 sm:py-3 px-4 relative overflow-hidden border-b border-white/5">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <span class="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-red-600 live-pulse-ultra"></span>
+          </span>
+          <span class="font-bold tracking-wide text-[11px] sm:text-sm">DIGNIIN: Nooca O- waa 12 cutub. Deeq hadda!</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 sm:gap-5 font-semibold text-[11px] sm:text-sm">
+        <a href="tel:555" class="hover:text-red-300 transition"><i class="fas fa-phone-volume mr-1 sm:mr-1.5"></i> 555-DHIIG</a>
+        <span class="text-white/20 hidden sm:inline">|</span>
+        <a href="mailto:info@dhiigbank.so" class="hover:text-red-300 transition hidden sm:inline"><i class="fas fa-envelope mr-1.5"></i> info@dhiigbank.so</a>
+        <span class="text-white/20 hidden md:inline">|</span>
+        <span class="hidden md:inline"><i class="fas fa-clock mr-1.5"></i> 24/7 Adeeg</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== HEADER ========== -->
+  <header id="main-header" class="sticky top-0 z-50 glass-ultra transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-3 sm:py-4">
+        <a href="#" class="flex items-center gap-2.5 sm:gap-3 group" onclick="scrollToSection('hero'); return false;">
+          <div class="relative">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-gradient-to-br from-red-600 via-red-700 to-red-900 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-xl sm:shadow-2xl shadow-red-400 rotate-3 group-hover:rotate-6 transition-transform duration-300">
+              <i class="fas fa-droplet text-white text-lg sm:text-xl lg:text-2xl"></i>
+            </div>
+          </div>
+          <div>
+            <span class="font-extrabold text-xl sm:text-2xl tracking-tight text-gray-900 font-display">Dhiig<span class="text-red-600">Bank</span></span>
+            <span class="block text-[8px] sm:text-[9px] text-gray-500 -mt-1 font-bold tracking-[0.2em] uppercase">Ultra Premium</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-1">
+          <a href="#hero" class="nav-link px-3 lg:px-5 py-2 lg:py-2.5 text-sm font-bold text-gray-700 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all active" data-section="hero">Guriga</a>
+          <a href="#dashboard" class="nav-link px-3 lg:px-5 py-2 lg:py-2.5 text-sm font-bold text-gray-700 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all" data-section="dashboard">Dashboard</a>
+          <a href="#process" class="nav-link px-3 lg:px-5 py-2 lg:py-2.5 text-sm font-bold text-gray-700 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all" data-section="process">Nidaamka</a>
+          <a href="#blood-types" class="nav-link px-3 lg:px-5 py-2 lg:py-2.5 text-sm font-bold text-gray-700 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all" data-section="blood-types">Noocyada</a>
+          <a href="#centers" class="nav-link px-3 lg:px-5 py-2 lg:py-2.5 text-sm font-bold text-gray-700 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all" data-section="centers">Xarumaha</a>
+          <a href="#donors" class="nav-link px-3 lg:px-5 py-2 lg:py-2.5 text-sm font-bold text-gray-700 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all" data-section="donors">Deeqayaasha</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="openCalculator()" class="hidden lg:flex items-center gap-1.5 px-3 py-2 text-sm font-bold text-red-700 bg-red-50 hover:bg-red-100 rounded-xl transition-all" title="Xisaabiyaha Dhiigga">
+            <i class="fas fa-calculator"></i>
+          </button>
+          <div class="hidden lg:flex items-center bg-gray-100/80 rounded-xl px-3 lg:px-4 py-2 lg:py-2.5">
+            <i class="fas fa-search text-gray-400 text-sm mr-2"></i>
+            <input type="text" id="search-input" placeholder="Baadh..." class="bg-transparent text-sm outline-none w-20 lg:w-28 text-gray-700 placeholder-gray-400 font-medium">
+          </div>
+          <button onclick="openModal()" class="hidden sm:flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition-all">
+            <i class="far fa-user-circle text-base sm:text-lg"></i> <span class="hidden md:inline">Gelitaan</span>
+          </button>
+          <button onclick="openModal()" class="flex items-center gap-1.5 sm:gap-2 px-4 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-extrabold text-white bg-gradient-to-r from-red-600 to-red-800 rounded-xl shadow-lg sm:shadow-xl shadow-red-400 hover:shadow-red-500 hover:scale-105 transition-all duration-300 glow-ultra">
+            <i class="fas fa-heart"></i> <span class="hidden sm:inline">Ku Deeq</span>
+          </button>
+          <button id="menu-toggle" class="lg:hidden text-gray-700 hover:text-red-600 text-xl sm:text-2xl ml-1">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="lg:hidden fixed top-[73px] sm:top-[81px] right-0 w-72 h-[calc(100vh-73px)] sm:h-[calc(100vh-81px)] bg-white/95 backdrop-blur-2xl shadow-2xl z-40 mobile-menu-hidden border-l border-gray-200">
+      <div class="flex flex-col p-6 space-y-4">
+        <div class="flex items-center bg-gray-100 rounded-xl px-4 py-3 mb-2">
+          <i class="fas fa-search text-gray-400 text-sm mr-2"></i>
+          <input type="text" id="mobile-search-input" placeholder="Baadh..." class="bg-transparent text-sm outline-none w-full text-gray-700 placeholder-gray-400 font-medium">
+        </div>
+        <a href="#hero" class="mobile-nav-link px-5 py-3 text-base font-bold text-gray-700 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all">Guriga</a>
+        <a href="#dashboard" class="mobile-nav-link px-5 py-3 text-base font-bold text-gray-700 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all">Dashboard</a>
+        <a href="#process" class="mobile-nav-link px-5 py-3 text-base font-bold text-gray-700 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all">Nidaamka</a>
+        <a href="#blood-types" class="mobile-nav-link px-5 py-3 text-base font-bold text-gray-700 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all">Noocyada</a>
+        <a href="#centers" class="mobile-nav-link px-5 py-3 text-base font-bold text-gray-700 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all">Xarumaha</a>
+        <a href="#donors" class="mobile-nav-link px-5 py-3 text-base font-bold text-gray-700 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all">Deeqayaasha</a>
+        <button onclick="openCalculator()" class="w-full px-5 py-3 text-base font-bold text-red-700 bg-red-50 hover:bg-red-100 rounded-xl transition-all flex items-center gap-2">
+          <i class="fas fa-calculator"></i> Xisaabiyaha Dhiigga
+        </button>
+        <button onclick="openModal()" class="w-full mt-2 px-5 py-3 text-base font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition-all flex items-center gap-2">
+          <i class="far fa-user-circle text-lg"></i> Gelitaan
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO SECTION ========== -->
+    <section id="hero" class="relative overflow-hidden pt-16 sm:pt-20 md:pt-24 lg:pt-32 pb-24 sm:pb-32 md:pb-40 lg:pb-48 bg-gradient-to-b from-white via-red-50/20 to-white">
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-0 left-0 w-[30rem] sm:w-[40rem] lg:w-[50rem] h-[30rem] sm:h-[40rem] lg:h-[50rem] bg-red-200/25 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-[35rem] sm:w-[45rem] lg:w-[55rem] h-[35rem] sm:h-[45rem] lg:h-[55rem] bg-rose-200/25 rounded-full blur-3xl translate-x-1/3 translate-y-1/3"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+          <div class="space-y-6 sm:space-y-8 lg:space-y-12" data-aos="fade-up" data-aos-duration="1200">
+            <div class="inline-flex items-center gap-2 sm:gap-3 bg-white/70 backdrop-blur-sm rounded-full px-4 sm:px-5 py-1.5 sm:py-2 border border-red-200 shadow-lg">
+              <span class="relative flex h-2.5 w-2.5 sm:h-3.5 sm:w-3.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 bg-red-600 live-pulse-ultra"></span>
+              </span>
+              <span class="text-xs sm:text-sm font-extrabold text-red-700">Baahi Degdeg Ah: 12 qof ayaa sugaya deeq</span>
+            </div>
+            
+            <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black text-gray-900 leading-[0.95] font-display tracking-tighter">
+              Badbaadi<br>
+              <span class="gradient-ultra relative">
+                Nolosha
+                <svg class="absolute -bottom-1 sm:-bottom-3 left-0 w-full h-4 sm:h-6 text-red-300" viewBox="0 0 300 30" preserveAspectRatio="none">
+                  <path d="M0 15 Q 75 30, 150 15 T 300 15" fill="none" stroke="#fca5a5" stroke-width="4" sm:stroke-width="6"/>
+                </svg>
+              </span><br>Maanta
+            </h1>
+            
+            <p class="text-base sm:text-lg lg:text-xl text-gray-600 max-w-xl leading-relaxed font-medium">
+              Mid kasta oo deeqa waxa uu badbaadin karaa <strong class="text-red-600 font-extrabold">saddex qof</strong>. 
+              Ku biir in ka badan <span class="font-extrabold text-gray-900"><span id="donor-count" class="counter">20,450</span>+</span> oo deeqayaal ah. 
+              Ballan qabso <span class="text-red-600 font-bold">2 daqiiqo</span> gudahood.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-3 sm:gap-5">
+              <button onclick="openModal()" class="group flex items-center justify-center gap-2 sm:gap-3 px-6 sm:px-10 py-4 sm:py-5 bg-gradient-to-r from-red-600 via-red-700 to-red-800 text-white font-extrabold rounded-2xl shadow-xl sm:shadow-2xl shadow-red-400/50 hover:shadow-red-500/60 hover:scale-105 transition-all duration-300 text-base sm:text-lg">
+                <i class="fas fa-calendar-check text-lg sm:text-xl group-hover:animate-bounce"></i>
+                Ballan Qabso Hadda
+                <i class="fas fa-arrow-right ml-1 sm:ml-2 group-hover:translate-x-2 transition-transform"></i>
+              </button>
+              <button onclick="openCalculator()" class="flex items-center justify-center gap-2 sm:gap-3 px-6 sm:px-10 py-4 sm:py-5 bg-white border-2 border-gray-200 text-gray-800 font-extrabold rounded-2xl hover:border-red-400 hover:text-red-600 transition-all duration-300 shadow-lg sm:shadow-xl text-base sm:text-lg">
+                <i class="fas fa-calculator text-xl sm:text-2xl text-red-500"></i>
+                Hubi Qaabilaadda
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 sm:gap-8 lg:gap-12 pt-6 sm:pt-8 border-t border-gray-200/70">
+              <div>
+                <p class="text-3xl sm:text-4xl lg:text-6xl font-black text-gray-900 font-display gradient-ultra"><span id="stat-donors" class="counter">20,450</span></p>
+                <p class="text-xs sm:text-sm text-gray-500 font-bold mt-1 sm:mt-2">Deeqayaal Firfircoon</p>
+              </div>
+              <div>
+                <p class="text-3xl sm:text-4xl lg:text-6xl font-black text-gray-900 font-display"><span id="stat-lives">14,280</span></p>
+                <p class="text-xs sm:text-sm text-gray-500 font-bold mt-1 sm:mt-2">Nolosha La Badbaadiyay</p>
+              </div>
+              <div class="flex items-center gap-2 sm:gap-3">
+                <div class="flex -space-x-2 sm:-space-x-3">
+                  <img class="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-full border-2 sm:border-3 border-white shadow-lg" src="https://ui-avatars.com/api/?name=Amina&background=dc2626&color=fff&bold=true&size=48" alt="deeqe">
+                  <img class="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-full border-2 sm:border-3 border-white shadow-lg" src="https://ui-avatars.com/api/?name=Khadar&background=ef4444&color=fff&bold=true&size=48" alt="deeqe">
+                  <img class="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-full border-2 sm:border-3 border-white shadow-lg" src="https://ui-avatars.com/api/?name=Fadumo&background=f87171&color=fff&bold=true&size=48" alt="deeqe">
+                  <div class="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-full border-2 sm:border-3 border-white bg-gray-100 flex items-center justify-center text-xs sm:text-sm font-extrabold text-gray-500 shadow-lg">+22</div>
+                </div>
+                <span class="text-xs sm:text-sm text-gray-500 font-semibold">Deeqe cusub<br>saacaddan</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative flex justify-center lg:justify-end mt-8 lg:mt-0" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="400">
+            <div class="relative w-full max-w-md lg:max-w-lg float-3d-ultra">
+              <div class="relative glass-ultra rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl sm:shadow-2xl border-white/40">
+                <div class="flex items-center justify-between mb-5 sm:mb-8">
+                  <div>
+                    <span class="text-[10px] sm:text-xs font-extrabold text-gray-500 uppercase tracking-[0.2em]">Warbixinta Kaydka</span>
+                    <p class="text-xl sm:text-2xl lg:text-3xl font-black text-gray-900 mt-1 font-display">Heerka Dhiigga</p>
+                  </div>
+                  <span class="px-3 sm:px-5 py-1.5 sm:py-2 bg-red-50 text-red-700 text-[10px] sm:text-xs font-extrabold rounded-full border-2 border-red-200 shadow-md">
+                    <span class="live-pulse-ultra inline-block w-1.5 h-1.5 sm:w-2 sm:h-2 bg-red-600 rounded-full mr-1.5 sm:mr-2"></span> LIVE
+                  </span>
+                </div>
+                
+                <div class="text-center mb-6 sm:mb-10">
+                  <div class="relative inline-block">
+                    <div class="w-24 h-24 sm:w-32 sm:h-32 lg:w-36 lg:h-36 mx-auto bg-gradient-to-br from-red-50 via-white to-red-100 rounded-full flex items-center justify-center border-4 border-white shadow-xl sm:shadow-2xl">
+                      <span class="text-4xl sm:text-6xl lg:text-7xl font-black text-red-700 font-display">O-</span>
+                    </div>
+                    <div class="absolute -top-2 -right-2 sm:-top-3 sm:-right-3 w-7 h-7 sm:w-10 sm:h-10 bg-red-600 rounded-full flex items-center justify-center animate-pulse shadow-lg">
+                      <i class="fas fa-exclamation-triangle text-white text-[10px] sm:text-sm"></i>
+                    </div>
+                    <span class="absolute -bottom-3 sm:-bottom-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-red-600 to-red-800 text-white text-[10px] sm:text-xs font-extrabold px-4 sm:px-6 py-1.5 sm:py-2 rounded-full whitespace-nowrap shadow-lg">CRITICAL LOW</span>
+                  </div>
+                  <p class="mt-6 sm:mt-8 text-sm sm:text-base font-bold text-gray-700">Kaydka Hadda: <span class="text-red-600 font-extrabold text-xl sm:text-2xl" id="current-stock">12 cutub</span></p>
+                </div>
+                
+                <div class="space-y-4 sm:space-y-7">
+                  <div>
+                    <div class="flex justify-between text-xs sm:text-sm mb-2 sm:mb-2.5">
+                      <span class="font-extrabold text-gray-700 flex items-center gap-2">B+ (Baahi Sare)</span>
+                      <span class="text-red-600 font-extrabold text-base sm:text-lg" id="bp-level">18%</span>
+                    </div>
+                    <div class="w-full bg-gray-100 rounded-full h-3 sm:h-4 overflow-hidden shadow-inner">
+                      <div class="bg-gradient-to-r from-red-500 to-red-700 h-3 sm:h-4 rounded-full transition-all duration-1000" id="bp-bar" style="width: 18%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs sm:text-sm mb-2 sm:mb-2.5">
+                      <span class="font-extrabold text-gray-700 flex items-center gap-2">A- (Dhexdhexaad)</span>
+                      <span class="text-orange-600 font-extrabold text-base sm:text-lg">42%</span>
+                    </div>
+                    <div class="w-full bg-gray-100 rounded-full h-3 sm:h-4 overflow-hidden shadow-inner">
+                      <div class="bg-gradient-to-r from-orange-400 to-orange-600 h-3 sm:h-4 rounded-full" style="width: 42%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs sm:text-sm mb-2 sm:mb-2.5">
+                      <span class="font-extrabold text-gray-700 flex items-center gap-2">AB+ (Wanaagsan)</span>
+                      <span class="text-green-600 font-extrabold text-base sm:text-lg">78%</span>
+                    </div>
+                    <div class="w-full bg-gray-100 rounded-full h-3 sm:h-4 overflow-hidden shadow-inner">
+                      <div class="bg-gradient-to-r from-green-400 to-green-600 h-3 sm:h-4 rounded-full" style="width: 78%"></div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="mt-6 sm:mt-10 flex gap-3 sm:gap-4">
+                  <button onclick="scrollToSection('dashboard')" class="flex-1 py-3 sm:py-4 bg-white border-2 border-red-200 text-red-700 font-extrabold rounded-xl hover:bg-red-50 transition-all text-sm sm:text-base shadow-lg">
+                    <i class="fas fa-chart-bar mr-1.5 sm:mr-2"></i> Warbixin
+                  </button>
+                  <button onclick="openModal()" class="flex-1 py-3 sm:py-4 bg-gradient-to-r from-red-600 to-red-700 text-white font-extrabold rounded-xl hover:from-red-700 hover:to-red-800 transition-all text-sm sm:text-base shadow-xl shadow-red-300">
+                    <i class="fas fa-hand-holding-heart mr-1.5 sm:mr-2"></i> Deeq Hadda
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DASHBOARD SECTION ========== -->
+    <section id="dashboard" class="py-16 sm:py-20 lg:py-24 bg-white relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-4xl mx-auto mb-12 sm:mb-16 lg:mb-20" data-aos="fade-up">
+          <span class="text-red-600 font-extrabold text-xs sm:text-sm tracking-[0.2em] uppercase bg-red-50 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full">Dashboard</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-gray-900 mt-3 sm:mt-5 font-display">Xogta Kaydka Dhiigga</h2>
+          <p class="text-gray-500 mt-2 sm:mt-4 text-base sm:text-lg max-w-2xl mx-auto">Warbixin degdeg ah oo ku saabsan heerka kaydka dhiigga iyo baahida hadda jirta.</p>
+        </div>
+        
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+          <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl sm:shadow-2xl border border-gray-100 card-ultra" data-aos="zoom-in" data-aos-delay="100">
+            <div class="flex items-center justify-between mb-3 sm:mb-5">
+              <div class="w-10 h-10 sm:w-14 sm:h-14 bg-gradient-to-br from-red-500 to-red-700 rounded-xl sm:rounded-2xl flex items-center justify-center text-white text-base sm:text-xl shadow-lg"><i class="fas fa-droplet"></i></div>
+              <span class="text-[10px] sm:text-xs font-extrabold text-red-600 bg-red-50 px-2 sm:px-3 py-1 rounded-full">-15%</span>
+            </div>
+            <h3 class="text-base sm:text-2xl font-extrabold text-gray-900">Wadarta Kaydka</h3>
+            <p class="text-2xl sm:text-4xl font-black text-gray-900 mt-2 sm:mt-3">1,250</p>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1">Cutubyo</p>
+          </div>
+          <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl sm:shadow-2xl border border-gray-100 card-ultra" data-aos="zoom-in" data-aos-delay="200">
+            <div class="flex items-center justify-between mb-3 sm:mb-5">
+              <div class="w-10 h-10 sm:w-14 sm:h-14 bg-gradient-to-br from-red-500 to-red-700 rounded-xl sm:rounded-2xl flex items-center justify-center text-white text-base sm:text-xl shadow-lg"><i class="fas fa-users"></i></div>
+              <span class="text-[10px] sm:text-xs font-extrabold text-green-600 bg-green-50 px-2 sm:px-3 py-1 rounded-full">+12%</span>
+            </div>
+            <h3 class="text-base sm:text-2xl font-extrabold text-gray-900">Deeqayaasha</h3>
+            <p class="text-2xl sm:text-4xl font-black text-gray-900 mt-2 sm:mt-3">20,450</p>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1">Firfircoon</p>
+          </div>
+          <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl sm:shadow-2xl border border-gray-100 card-ultra" data-aos="zoom-in" data-aos-delay="300">
+            <div class="flex items-center justify-between mb-3 sm:mb-5">
+              <div class="w-10 h-10 sm:w-14 sm:h-14 bg-gradient-to-br from-red-500 to-red-700 rounded-xl sm:rounded-2xl flex items-center justify-center text-white text-base sm:text-xl shadow-lg"><i class="fas fa-clock"></i></div>
+              <span class="text-[10px] sm:text-xs font-extrabold text-yellow-600 bg-yellow-50 px-2 sm:px-3 py-1 rounded-full">Degdeg</span>
+            </div>
+            <h3 class="text-base sm:text-2xl font-extrabold text-gray-900">Baahida Hadda</h3>
+            <p class="text-2xl sm:text-4xl font-black text-gray-900 mt-2 sm:mt-3">48</p>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1">Codsiyo</p>
+          </div>
+          <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl sm:shadow-2xl border border-gray-100 card-ultra" data-aos="zoom-in" data-aos-delay="400">
+            <div class="flex items-center justify-between mb-3 sm:mb-5">
+              <div class="w-10 h-10 sm:w-14 sm:h-14 bg-gradient-to-br from-red-500 to-red-700 rounded-xl sm:rounded-2xl flex items-center justify-center text-white text-base sm:text-xl shadow-lg"><i class="fas fa-heart"></i></div>
+              <span class="text-[10px] sm:text-xs font-extrabold text-green-600 bg-green-50 px-2 sm:px-3 py-1 rounded-full">+8%</span>
+            </div>
+            <h3 class="text-base sm:text-2xl font-extrabold text-gray-900">Nolosha</h3>
+            <p class="text-2xl sm:text-4xl font-black text-gray-900 mt-2 sm:mt-3">14,280</p>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1">La Badbaadiyay</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROCESS SECTION ========== -->
+    <section id="process" class="py-16 sm:py-20 lg:py-28 bg-gradient-to-b from-gray-50/30 to-white relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-4xl mx-auto mb-12 sm:mb-16 lg:mb-20" data-aos="fade-up">
+          <span class="text-red-600 font-extrabold text-xs sm:text-sm tracking-[0.2em] uppercase bg-red-50 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full">Nidaamka Deeqaha</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-gray-900 mt-3 sm:mt-5 font-display">Sidee Ayay U<br>Shaqeysaa?</h2>
+          <p class="text-gray-500 mt-2 sm:mt-4 text-base sm:text-lg max-w-2xl mx-auto">Saddex tallaabo oo fudud oo lagu badbaadinayo nolosha qof.</p>
+        </div>
+        
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-12">
+          <div class="group bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl sm:shadow-2xl shadow-gray-100/80 border border-gray-100 card-ultra relative overflow-hidden" data-aos="zoom-in" data-aos-delay="100">
+            <div class="absolute top-0 right-0 w-32 sm:w-48 h-32 sm:h-48 bg-gradient-to-bl from-red-50 to-transparent rounded-bl-full -mr-8 sm:-mr-12 -mt-8 sm:-mt-12 opacity-70"></div>
+            <div class="relative z-10">
+              <div class="w-16 h-16 sm:w-20 lg:w-24 sm:h-20 lg:h-24 bg-gradient-to-br from-red-500 to-red-700 text-white rounded-2xl sm:rounded-3xl flex items-center justify-center text-2xl sm:text-3xl lg:text-4xl mb-5 sm:mb-8 shadow-xl sm:shadow-2xl shadow-red-400">
+                <i class="fas fa-user-plus"></i>
+              </div>
+              <span class="text-[10px] sm:text-xs font-extrabold text-red-600 bg-red-50 px-3 sm:px-5 py-1.5 sm:py-2 rounded-full tracking-widest">TALLAABO 1</span>
+              <h3 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-gray-900 mt-4 sm:mt-6 mb-3 sm:mb-4 font-display">Iska Diiwaangeli</h3>
+              <p class="text-gray-500 leading-relaxed text-sm sm:text-base">Buuxi foomka caafimaad si aan u hubino inaad u qalanto. Waa ammaan oo sir ah.</p>
+            </div>
+          </div>
+          
+          <div class="group bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl sm:shadow-2xl shadow-gray-100/80 border border-gray-100 card-ultra relative overflow-hidden" data-aos="zoom-in" data-aos-delay="200">
+            <div class="absolute top-0 right-0 w-32 sm:w-48 h-32 sm:h-48 bg-gradient-to-bl from-rose-50 to-transparent rounded-bl-full -mr-8 sm:-mr-12 -mt-8 sm:-mt-12 opacity-70"></div>
+            <div class="relative z-10">
+              <div class="w-16 h-16 sm:w-20 lg:w-24 sm:h-20 lg:h-24 bg-gradient-to-br from-red-500 to-red-700 text-white rounded-2xl sm:rounded-3xl flex items-center justify-center text-2xl sm:text-3xl lg:text-4xl mb-5 sm:mb-8 shadow-xl sm:shadow-2xl shadow-red-400">
+                <i class="fas fa-calendar-alt"></i>
+              </div>
+              <span class="text-[10px] sm:text-xs font-extrabold text-red-600 bg-red-50 px-3 sm:px-5 py-1.5 sm:py-2 rounded-full tracking-widest">TALLAABO 2</span>
+              <h3 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-gray-900 mt-4 sm:mt-6 mb-3 sm:mb-4 font-display">Ballan Qabso</h3>
+              <p class="text-gray-500 leading-relaxed text-sm sm:text-base">Dooro xarunta kugu dhow iyo waqtiga ku habboon. 25+ xarumood.</p>
+            </div>
+          </div>
+          
+          <div class="group bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl sm:shadow-2xl shadow-gray-100/80 border border-gray-100 card-ultra relative overflow-hidden sm:col-span-2 lg:col-span-1" data-aos="zoom-in" data-aos-delay="300">
+            <div class="absolute top-0 right-0 w-32 sm:w-48 h-32 sm:h-48 bg-gradient-to-bl from-red-50 to-transparent rounded-bl-full -mr-8 sm:-mr-12 -mt-8 sm:-mt-12 opacity-70"></div>
+            <div class="relative z-10">
+              <div class="w-16 h-16 sm:w-20 lg:w-24 sm:h-20 lg:h-24 bg-gradient-to-br from-red-500 to-red-700 text-white rounded-2xl sm:rounded-3xl flex items-center justify-center text-2xl sm:text-3xl lg:text-4xl mb-5 sm:mb-8 shadow-xl sm:shadow-2xl shadow-red-400">
+                <i class="fas fa-hand-holding-heart"></i>
+              </div>
+              <span class="text-[10px] sm:text-xs font-extrabold text-red-600 bg-red-50 px-3 sm:px-5 py-1.5 sm:py-2 rounded-full tracking-widest">TALLAABO 3</span>
+              <h3 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-gray-900 mt-4 sm:mt-6 mb-3 sm:mb-4 font-display">Badbaadi Nolosha</h3>
+              <p class="text-gray-500 leading-relaxed text-sm sm:text-base">Dhiiggaaga waa la baari doonaa oo loo geyn doonaa qofka u baahan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BLOOD TYPES SECTION ========== -->
+    <section id="blood-types" class="py-16 sm:py-20 lg:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-24 items-center">
+          <div data-aos="fade-right">
+            <span class="text-red-600 font-extrabold text-xs sm:text-sm tracking-[0.2em] uppercase bg-red-50 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full">Noocyada Dhiigga</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-gray-900 mt-3 sm:mt-5 mb-4 sm:mb-8 font-display">Faham Noocyada<br>iyo Baahida</h2>
+            <p class="text-gray-600 mb-6 sm:mb-12 leading-relaxed text-base sm:text-lg">Qof kasta wuxuu leeyahay nooc dhiig oo u gaar ah. Fahamka noocyada ayaa muhiim ah si loo badbaadiyo nolosha.</p>
+            
+            <div class="space-y-4 sm:space-y-6">
+              <div class="flex items-center gap-4 sm:gap-6 p-4 sm:p-6 bg-white rounded-2xl shadow-xl border border-gray-100 card-ultra">
+                <div class="w-14 h-14 sm:w-20 sm:h-20 bg-gradient-to-br from-red-100 to-red-200 rounded-xl sm:rounded-2xl flex items-center justify-center text-red-700 font-black text-xl sm:text-3xl shadow-lg">O-</div>
+                <div>
+                  <p class="font-extrabold text-gray-900 text-base sm:text-xl">Deeqe Guud (Universal Donor)</p>
+                  <p class="text-xs sm:text-sm text-gray-500 mt-1">Wuxuu siin karaa qof kasta, laakiin wuxuu ka heli karaa O- kaliya.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 sm:gap-6 p-4 sm:p-6 bg-white rounded-2xl shadow-xl border border-gray-100 card-ultra">
+                <div class="w-14 h-14 sm:w-20 sm:h-20 bg-gradient-to-br from-red-100 to-red-200 rounded-xl sm:rounded-2xl flex items-center justify-center text-red-700 font-black text-xl sm:text-3xl shadow-lg">AB+</div>
+                <div>
+                  <p class="font-extrabold text-gray-900 text-base sm:text-xl">Qaataha Guud (Universal Recipient)</p>
+                  <p class="text-xs sm:text-sm text-gray-500 mt-1">Wuxuu ka heli karaa qof kasta, laakiin wuxuu siin karaa AB+ kaliya.</p>
+                </div>
+              </div>
+            </div>
+            
+            <button onclick="openCalculator()" class="mt-8 sm:mt-12 flex items-center gap-2 sm:gap-3 text-red-600 font-extrabold hover:underline text-base sm:text-lg">
+              <i class="fas fa-calculator text-lg sm:text-xl"></i> Hubi Qaabilaadda Dhiiggaaga <i class="fas fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+          
+          <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-xl sm:shadow-2xl shadow-gray-200/60 border border-gray-100 mt-8 lg:mt-0" data-aos="fade-left">
+            <h3 class="font-extrabold text-xl sm:text-2xl lg:text-3xl text-gray-900 mb-6 sm:mb-10 flex items-center gap-3 sm:gap-4 font-display">
+              <i class="fas fa-sync-alt text-red-500 text-lg sm:text-2xl"></i> Shaxda Qaabilaadda
+            </h3>
+            <div class="overflow-x-auto -mx-5 sm:-mx-8 lg:-mx-10">
+              <div class="inline-block min-w-full px-5 sm:px-8 lg:px-10">
+                <table class="w-full text-sm sm:text-base">
+                  <thead>
+                    <tr class="bg-gradient-to-r from-red-50 to-red-100">
+                      <th class="px-4 sm:px-7 py-3 sm:py-5 text-left font-extrabold text-red-900 rounded-l-xl sm:rounded-l-2xl text-base sm:text-lg">Nooca</th>
+                      <th class="px-4 sm:px-7 py-3 sm:py-5 text-left font-extrabold text-red-900 text-base sm:text-lg">Wuxuu Siin Karaa</th>
+                      <th class="px-4 sm:px-7 py-3 sm:py-5 text-left font-extrabold text-red-900 rounded-r-xl sm:rounded-r-2xl text-base sm:text-lg">Ka Heli Karaa</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-100">
+                    <tr class="hover:bg-red-50/30 transition-colors">
+                      <td class="px-4 sm:px-7 py-4 sm:py-6 font-black text-red-600 text-lg sm:text-2xl">O-</td>
+                      <td class="px-4 sm:px-7 py-4 sm:py-6"><span class="bg-red-100 text-red-700 px-2 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-extrabold">Dhammaan</span></td>
+                      <td class="px-4 sm:px-7 py-4 sm:py-6 font-semibold">O-</td>
+                    </tr>
+                    <tr class="hover:bg-red-50/30 transition-colors">
+                      <td class="px-4 sm:px-7 py-4 sm:py-6 font-black text-gray-900 text-lg sm:text-2xl">O+</td>
+                      <td class="px-4 sm:px-7 py-4 sm:py-6">O+, A+, B+, AB+</td>
+                      <td class="px-4 sm:px-7 py-4 sm:py-6 font-semibold">O+, O-</td>
+                    </tr>
+                    <tr class="hover:bg-red-50/30 transition-colors">
+                      <td class="px-4 sm:px-7 py-4 sm:py-6 font-black text-gray-900 text-lg sm:text-2xl">A-</td>
+                      <td class="px-4 sm:px-7 py-4 sm:py-6">A-, A+, AB-, AB+</td>
+                      <td class="px-4 sm:px-7 py-4 sm:py-6 font-semibold">A-, O-</td>
+                    </tr>
+                    <tr class="hover:bg-red-50/30 transition-colors">
+                      <td class="px-4 sm:px-7 py-4 sm:py-6 font-black text-gray-900 text-lg sm:text-2xl">A+</td>
+                      <td class="px-4 sm:px-7 py-4 sm:py-6">A+, AB+</td>
+                      <td class="px-4 sm:px-7 py-4 sm:py-6 font-semibold">A+, A-, O+, O-</td>
+                    </tr>
+                    <tr class="hover:bg-red-50/30 transition-colors">
+                      <td class="px-4 sm:px-7 py-4 sm:py-6 font-black text-gray-900 text-lg sm:text-2xl">AB+</td>
+                      <td class="px-4 sm:px-7 py-4 sm:py-6">AB+</td>
+                      <td class="px-4 sm:px-7 py-4 sm:py-6"><span class="bg-green-100 text-green-700 px-2 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-extrabold">Dhammaan</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CENTERS SECTION ========== -->
+    <section id="centers" class="py-16 sm:py-20 lg:py-28 bg-gradient-to-b from-gray-50/30 to-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 sm:mb-16 lg:mb-20" data-aos="fade-up">
+          <span class="text-red-600 font-extrabold text-xs sm:text-sm tracking-[0.2em] uppercase bg-red-50 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full">Xarumaha Deeqaha</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-gray-900 mt-3 sm:mt-5 font-display">Soo Booqo Xarun<br>Kuugu Dhow</h2>
+        </div>
+        
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-12">
+          <div class="bg-white rounded-2xl sm:rounded-3xl shadow-xl sm:shadow-2xl border border-gray-100 overflow-hidden card-ultra" data-aos="flip-left" data-aos-delay="100">
+            <div class="h-2 sm:h-3 bg-gradient-to-r from-red-500 to-red-800"></div>
+            <div class="p-5 sm:p-8">
+              <div class="flex items-start justify-between mb-4 sm:mb-6">
+                <div class="w-14 h-14 sm:w-20 sm:h-20 bg-gradient-to-br from-red-50 to-red-100 rounded-xl sm:rounded-2xl flex items-center justify-center text-red-600 text-xl sm:text-3xl shadow-lg"><i class="fas fa-hospital"></i></div>
+                <span class="px-3 sm:px-5 py-1.5 sm:py-2 bg-green-50 text-green-700 text-[10px] sm:text-xs font-extrabold rounded-full border-2 border-green-200 shadow-md">FURAN</span>
+              </div>
+              <h3 class="font-extrabold text-lg sm:text-2xl text-gray-900 mb-2 sm:mb-3 font-display">Cusbitaalka Guud</h3>
+              <p class="text-gray-500 flex items-center gap-2 sm:gap-2.5 mb-1 sm:mb-2 text-sm"><i class="fas fa-map-marker-alt text-red-400"></i> Hargeysa </p>
+              <p class="text-gray-500 flex items-center gap-2 sm:gap-2.5 text-sm"><i class="far fa-clock text-red-400"></i> 8:00 AM - 8:00 PM</p>
+              <button onclick="openModal()" class="mt-6 sm:mt-8 w-full py-3 sm:py-4 bg-gradient-to-r from-red-600 to-red-700 text-white font-extrabold rounded-xl hover:from-red-700 hover:to-red-800 transition shadow-lg sm:shadow-xl shadow-red-300 text-sm sm:text-base">Ballan Ka Samee</button>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl sm:rounded-3xl shadow-xl sm:shadow-2xl border border-gray-100 overflow-hidden card-ultra" data-aos="flip-left" data-aos-delay="200">
+            <div class="h-2 sm:h-3 bg-gradient-to-r from-red-500 to-red-800"></div>
+            <div class="p-5 sm:p-8">
+              <div class="flex items-start justify-between mb-4 sm:mb-6">
+                <div class="w-14 h-14 sm:w-20 sm:h-20 bg-gradient-to-br from-red-50 to-red-100 rounded-xl sm:rounded-2xl flex items-center justify-center text-red-600 text-xl sm:text-3xl shadow-lg"><i class="fas fa-clinic-medical"></i></div>
+                <span class="px-3 sm:px-5 py-1.5 sm:py-2 bg-green-50 text-green-700 text-[10px] sm:text-xs font-extrabold rounded-full border-2 border-green-200 shadow-md">FURAN</span>
+              </div>
+              <h3 class="font-extrabold text-lg sm:text-2xl text-gray-900 mb-2 sm:mb-3 font-display">Xarunta Degmada</h3>
+              <p class="text-gray-500 flex items-center gap-2 sm:gap-2.5 mb-1 sm:mb-2 text-sm"><i class="fas fa-map-marker-alt text-red-400"></i> Burco</p>
+              <p class="text-gray-500 flex items-center gap-2 sm:gap-2.5 text-sm"><i class="far fa-clock text-red-400"></i> 9:00 AM - 6:00 PM</p>
+              <button onclick="openModal()" class="mt-6 sm:mt-8 w-full py-3 sm:py-4 bg-gradient-to-r from-red-600 to-red-700 text-white font-extrabold rounded-xl hover:from-red-700 hover:to-red-800 transition shadow-lg sm:shadow-xl shadow-red-300 text-sm sm:text-base">Ballan Ka Samee</button>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl sm:rounded-3xl shadow-xl sm:shadow-2xl border border-gray-100 overflow-hidden card-ultra sm:col-span-2 lg:col-span-1" data-aos="flip-left" data-aos-delay="300">
+            <div class="h-2 sm:h-3 bg-gradient-to-r from-red-500 to-red-800"></div>
+            <div class="p-5 sm:p-8">
+              <div class="flex items-start justify-between mb-4 sm:mb-6">
+                <div class="w-14 h-14 sm:w-20 sm:h-20 bg-gradient-to-br from-red-50 to-red-100 rounded-xl sm:rounded-2xl flex items-center justify-center text-red-600 text-xl sm:text-3xl shadow-lg"><i class="fas fa-building"></i></div>
+                <span class="px-3 sm:px-5 py-1.5 sm:py-2 bg-yellow-50 text-yellow-700 text-[10px] sm:text-xs font-extrabold rounded-full border-2 border-yellow-200 shadow-md">BAAHI</span>
+              </div>
+              <h3 class="font-extrabold text-lg sm:text-2xl text-gray-900 mb-2 sm:mb-3 font-display">DhiigBank Center</h3>
+              <p class="text-gray-500 flex items-center gap-2 sm:gap-2.5 mb-1 sm:mb-2 text-sm"><i class="fas fa-map-marker-alt text-red-400"></i> Borama</p>
+              <p class="text-gray-500 flex items-center gap-2 sm:gap-2.5 text-sm"><i class="far fa-clock text-red-400"></i> 24/7 Degdeg Ah</p>
+              <button onclick="openModal()" class="mt-6 sm:mt-8 w-full py-3 sm:py-4 bg-gradient-to-r from-red-600 to-red-700 text-white font-extrabold rounded-xl hover:from-red-700 hover:to-red-800 transition shadow-lg sm:shadow-xl shadow-red-300 text-sm sm:text-base">Ballan Ka Samee</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DONORS SECTION ========== -->
+    <section id="donors" class="py-16 sm:py-20 lg:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 sm:mb-16" data-aos="fade-up">
+          <span class="text-red-600 font-extrabold text-xs sm:text-sm tracking-[0.2em] uppercase bg-red-50 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full">Deeqayaasha Caanka Ah</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-gray-900 mt-3 sm:mt-5 font-display">Maxay Yiraahdaan<br>Deeqayaashu?</h2>
+        </div>
+        
+        <div class="swiper ultraSwiper" data-aos="fade-up" data-aos-delay="200">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-xl sm:shadow-2xl mx-2 sm:mx-4 my-2 sm:my-4 border border-gray-100">
+                <div class="flex items-center gap-1 text-yellow-400 mb-4 sm:mb-6 text-lg sm:text-xl">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="text-gray-600 italic leading-relaxed text-base sm:text-lg">"Waa website-ka ugu professional-ka ah ee aan isticmaalo. Laba daqiiqo ayaan ku ballansaday. Nashqaadkiisu waa mid heer caalami ah oo cajiib ah."</p>
+                <div class="flex items-center mt-6 sm:mt-8 gap-4 sm:gap-5">
+                  <img class="w-12 h-12 sm:w-16 sm:h-16 rounded-full shadow-lg sm:shadow-xl" src="https://ui-avatars.com/api/?name=Amina+Cali&background=dc2626&color=fff&bold=true&size=64" alt="Amina">
+                  <div>
+                    <p class="font-extrabold text-gray-900 text-lg sm:text-xl">Amina Cali</p>
+                    <p class="text-xs sm:text-sm text-gray-500 font-semibold">Deeqe B+ | Hargeysa</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-xl sm:shadow-2xl mx-2 sm:mx-4 my-2 sm:my-4 border border-gray-100">
+                <div class="flex items-center gap-1 text-yellow-400 mb-4 sm:mb-6 text-lg sm:text-xl">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="text-gray-600 italic leading-relaxed text-base sm:text-lg">"Waxaan aad ula dhacay naqshadda casriga ah iyo sida ay u sahlan tahay. Waxay iga dhigtaa inaan dareemo kalsooni buuxda. Waad mahadsan tihiin!"</p>
+                <div class="flex items-center mt-6 sm:mt-8 gap-4 sm:gap-5">
+                  <img class="w-12 h-12 sm:w-16 sm:h-16 rounded-full shadow-lg sm:shadow-xl" src="https://ui-avatars.com/api/?name=Khadar+Maxamed&background=ef4444&color=fff&bold=true&size=64" alt="Khadar">
+                  <div>
+                    <p class="font-extrabold text-gray-900 text-lg sm:text-xl">Khadar Maxamed</p>
+                    <p class="text-xs sm:text-sm text-gray-500 font-semibold">Deeqe O+ | Burco</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-xl sm:shadow-2xl mx-2 sm:mx-4 my-2 sm:my-4 border border-gray-100">
+                <div class="flex items-center gap-1 text-yellow-400 mb-4 sm:mb-6 text-lg sm:text-xl">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="text-gray-600 italic leading-relaxed text-base sm:text-lg">"Ma jiro wax ka sahlan habkan. Nidaamka ballanta iyo xarumaha waa kuwa aad u hagaagsan. Bulshada waa loo baahan yahay."</p>
+                <div class="flex items-center mt-6 sm:mt-8 gap-4 sm:gap-5">
+                  <img class="w-12 h-12 sm:w-16 sm:h-16 rounded-full shadow-lg sm:shadow-xl" src="https://ui-avatars.com/api/?name=Fadumo+Yusuf&background=f87171&color=fff&bold=true&size=64" alt="Fadumo">
+                  <div>
+                    <p class="font-extrabold text-gray-900 text-lg sm:text-xl">Fadumo Yusuf</p>
+                    <p class="text-xs sm:text-sm text-gray-500 font-semibold">Deeqe AB+ | Berbera</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-pagination mt-8 sm:mt-12"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA BANNER ========== -->
+    <section class="py-16 sm:py-20 lg:py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative bg-gradient-to-br from-gray-950 via-red-950 to-gray-900 rounded-2xl sm:rounded-3xl p-8 sm:p-14 lg:p-24 shadow-xl sm:shadow-2xl shadow-red-900/50 overflow-hidden" data-aos="zoom-in">
+          <div class="absolute top-0 right-0 w-64 sm:w-[35rem] h-64 sm:h-[35rem] bg-red-500/10 rounded-full blur-3xl"></div>
+          <div class="absolute bottom-0 left-0 w-64 sm:w-[35rem] h-64 sm:h-[35rem] bg-rose-500/10 rounded-full blur-3xl"></div>
+          <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-12">
+            <div class="text-white max-w-2xl text-center lg:text-left">
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl xl:text-7xl font-black font-display leading-tight">Diyaar Ma U Tahay<br>Inaad Sameyso Farqi?</h2>
+              <p class="text-red-200/80 mt-3 sm:mt-5 text-base sm:text-xl leading-relaxed">Ku biir bulshada deeqayaasha. Ballantaada ugu horreysa waxay qaadataa 2 daqiiqo oo kaliya. Nolosha qof ayaa kugu xiran.</p>
+              <div class="flex items-center justify-center lg:justify-start gap-3 sm:gap-5 mt-6 sm:mt-10">
+                <div class="flex -space-x-2 sm:-space-x-3">
+                  <img class="w-10 h-10 sm:w-14 sm:h-14 rounded-full border-2 sm:border-3 border-gray-800 shadow-xl sm:shadow-2xl" src="https://ui-avatars.com/api/?name=A&background=white&color=dc2626&bold=true&size=56" alt="">
+                  <img class="w-10 h-10 sm:w-14 sm:h-14 rounded-full border-2 sm:border-3 border-gray-800 shadow-xl sm:shadow-2xl" src="https://ui-avatars.com/api/?name=K&background=white&color=dc2626&bold=true&size=56" alt="">
+                  <img class="w-10 h-10 sm:w-14 sm:h-14 rounded-full border-2 sm:border-3 border-gray-800 shadow-xl sm:shadow-2xl" src="https://ui-avatars.com/api/?name=F&background=white&color=dc2626&bold=true&size=56" alt="">
+                  <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-full border-2 sm:border-3 border-gray-800 bg-gray-700 flex items-center justify-center text-sm sm:text-base font-extrabold text-white shadow-xl sm:shadow-2xl">+22</div>
+                </div>
+                <span class="text-sm sm:text-lg text-gray-300 font-semibold"><strong class="text-white font-extrabold">22 deeqe</strong> oo cusub saacaddan</span>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+              <button onclick="openModal()" class="px-8 sm:px-12 py-4 sm:py-6 bg-white text-red-700 font-extrabold rounded-2xl shadow-xl sm:shadow-2xl hover:bg-gray-100 transition transform hover:scale-105 text-base sm:text-xl">
+                <i class="fas fa-heart mr-2 sm:mr-3"></i> Hadda Deeq
+              </button>
+              <a href="tel:555" class="px-8 sm:px-12 py-4 sm:py-6 border-2 border-white/30 text-white font-extrabold rounded-2xl hover:bg-white/10 transition text-base sm:text-xl text-center">
+                <i class="fas fa-phone-alt mr-2 sm:mr-3"></i> Wac 555
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-gray-950 text-gray-300 pt-16 sm:pt-20 lg:pt-28 pb-8 sm:pb-10 lg:pb-14 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-8 sm:gap-10 lg:gap-14 mb-12 sm:mb-16 lg:mb-20">
+        <div class="col-span-2">
+          <div class="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
+            <div class="w-10 h-10 sm:w-12 lg:w-14 sm:h-12 lg:h-14 bg-gradient-to-br from-red-600 to-red-800 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-xl sm:shadow-2xl">
+              <i class="fas fa-droplet text-white text-lg sm:text-xl lg:text-2xl"></i>
+            </div>
+            <div>
+              <span class="font-extrabold text-xl sm:text-2xl lg:text-3xl text-white font-display">DhiigBank</span>
+              <span class="block text-[8px] sm:text-[9px] text-gray-500 -mt-1 font-bold tracking-[0.2em] sm:tracking-[0.25em] uppercase">Ultra Premium</span>
+            </div>
+          </div>
+          <p class="text-gray-400 text-xs sm:text-sm leading-relaxed max-w-xs">Xarunta ugu horreysa ee deeqaha dhiigga ee Soomaaliya. Nolosha waa hadiyad, ku deeq maanta oo badbaadi qof.</p>
+          <div class="flex gap-3 sm:gap-5 mt-6 sm:mt-8">
+            <a href="#" class="w-10 h-10 sm:w-12 sm:h-12 bg-gray-800 rounded-xl sm:rounded-2xl flex items-center justify-center hover:bg-red-600 transition-colors text-base sm:text-lg"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="w-10 h-10 sm:w-12 sm:h-12 bg-gray-800 rounded-xl sm:rounded-2xl flex items-center justify-center hover:bg-red-600 transition-colors text-base sm:text-lg"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="w-10 h-10 sm:w-12 sm:h-12 bg-gray-800 rounded-xl sm:rounded-2xl flex items-center justify-center hover:bg-red-600 transition-colors text-base sm:text-lg"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="w-10 h-10 sm:w-12 sm:h-12 bg-gray-800 rounded-xl sm:rounded-2xl flex items-center justify-center hover:bg-red-600 transition-colors text-base sm:text-lg"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-extrabold text-white mb-4 sm:mb-6 text-base sm:text-xl">Xiriir</h4>
+          <ul class="space-y-2 sm:space-y-4 text-xs sm:text-sm text-gray-400">
+            <li><a href="#hero" class="hover:text-white transition font-semibold">Guriga</a></li>
+            <li><a href="#dashboard" class="hover:text-white transition font-semibold">Dashboard</a></li>
+            <li><a href="#process" class="hover:text-white transition font-semibold">Nidaamka</a></li>
+            <li><a href="#centers" class="hover:text-white transition font-semibold">Xarumaha</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-extrabold text-white mb-4 sm:mb-6 text-base sm:text-xl">Adeegyada</h4>
+          <ul class="space-y-2 sm:space-y-4 text-xs sm:text-sm text-gray-400">
+            <li><a href="#" onclick="openModal(); return false;" class="hover:text-white transition font-semibold">Ballan Qabasho</a></li>
+            <li><a href="#" onclick="openCalculator(); return false;" class="hover:text-white transition font-semibold">Baaritaanka Dhiigga</a></li>
+            <li><a href="#blood-types" class="hover:text-white transition font-semibold">Kaydinta Dhiigga</a></li>
+            <li><a href="tel:555" class="hover:text-white transition font-semibold">Degdeg Ah</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-extrabold text-white mb-4 sm:mb-6 text-base sm:text-xl">Sharciyada</h4>
+          <ul class="space-y-2 sm:space-y-4 text-xs sm:text-sm text-gray-400">
+            <li><a href="#" class="hover:text-white transition font-semibold">Qaanuunka</a></li>
+            <li><a href="#" class="hover:text-white transition font-semibold">Sirta Xogta</a></li>
+            <li><a href="#" class="hover:text-white transition font-semibold">Shuruudaha</a></li>
+            <li><a href="#" class="hover:text-white transition font-semibold">Su'aalaha</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-6 sm:pt-10 lg:pt-12 flex flex-col md:flex-row justify-between items-center text-xs sm:text-sm text-gray-500">
+        <p class="font-bold">&copy; 2026 DhiigBank Ultra Premium. Xuquuqda oo dhan xifdisan.</p>
+        <p class="mt-2 sm:mt-3 md:mt-0"></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    // ========== MODAL FUNCTIONS ==========
+    function openModal() {
+      document.getElementById('appointment-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('appointment-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    function openCalculator() {
+      document.getElementById('calculator-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCalculator() {
+      document.getElementById('calculator-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // ========== TOAST ==========
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => { toast.classList.add('hidden'); }, 3000);
+    }
+    function hideToast() {
+      document.getElementById('toast').classList.add('hidden');
+    }
+
+    // ========== APPOINTMENT FORM ==========
+    function handleAppointment(event) {
+      event.preventDefault();
+      closeModal();
+      showToast('Ballankaaga waa la qabtay! Waxaan kula soo xiriir doonaa dhawaan.');
+      event.target.reset();
+    }
+
+    // ========== BLOOD COMPATIBILITY CALCULATOR ==========
+    const compatibilityData = {
+      'O-': { donate: ['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+'], receive: ['O-'] },
+      'O+': { donate: ['O+', 'A+', 'B+', 'AB+'], receive: ['O-', 'O+'] },
+      'A-': { donate: ['A-', 'A+', 'AB-', 'AB+'], receive: ['A-', 'O-'] },
+      'A+': { donate: ['A+', 'AB+'], receive: ['A-', 'A+', 'O-', 'O+'] },
+      'B-': { donate: ['B-', 'B+', 'AB-', 'AB+'], receive: ['B-', 'O-'] },
+      'B+': { donate: ['B+', 'AB+'], receive: ['B-', 'B+', 'O-', 'O+'] },
+      'AB-': { donate: ['AB-', 'AB+'], receive: ['AB-', 'A-', 'B-', 'O-'] },
+      'AB+': { donate: ['AB+'], receive: ['AB-', 'AB+', 'A-', 'A+', 'B-', 'B+', 'O-', 'O+'] }
+    };
+
+    function calculateCompatibility() {
+      const bloodType = document.getElementById('donor-blood-type').value;
+      const resultDiv = document.getElementById('compatibility-result');
+      if (!bloodType) {
+        resultDiv.classList.add('hidden');
+        return;
+      }
+      const data = compatibilityData[bloodType];
+      document.getElementById('can-donate-to').textContent = 'Wuxuu siin karaa: ' + data.donate.join(', ');
+      document.getElementById('can-receive-from').textContent = 'Wuu ka heli karaa: ' + data.receive.join(', ');
+      resultDiv.classList.remove('hidden');
+    }
+
+    // ========== SMOOTH SCROLL ==========
+    function scrollToSection(sectionId) {
+      const section = document.getElementById(sectionId);
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // ========== MOBILE MENU ==========
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    menuToggle.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('mobile-menu-hidden')) {
+        mobileMenu.classList.remove('mobile-menu-hidden');
+        mobileMenu.classList.add('mobile-menu-visible');
+        menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+      } else {
+        mobileMenu.classList.add('mobile-menu-hidden');
+        mobileMenu.classList.remove('mobile-menu-visible');
+        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+      }
+    });
+
+    const mobileLinks = mobileMenu.querySelectorAll('a, button');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('mobile-menu-hidden');
+        mobileMenu.classList.remove('mobile-menu-visible');
+        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+      });
+    });
+
+    // ========== ACTIVE NAVIGATION HIGHLIGHTING ==========
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('data-section') === current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // ========== SEARCH FUNCTIONALITY ==========
+    function performSearch(query) {
+      query = query.toLowerCase().trim();
+      if (!query) return;
+      const searchMap = {
+        'dashboard': 'dashboard', 'xogta': 'dashboard', 'kaydka': 'dashboard',
+        'nidaamka': 'process', 'habka': 'process', 'tallaabo': 'process', 'sida': 'process',
+        'noocyada': 'blood-types', 'dhiigga': 'blood-types', 'qaabilaadda': 'blood-types', 'shaxda': 'blood-types',
+        'xarumaha': 'centers', 'goobaha': 'centers', 'cusbitaalka': 'centers', 'xarunta': 'centers',
+        'deeqayaasha': 'donors', 'deeqe': 'donors', 'markhaati': 'donors',
+        'ballan': 'hero', 'deeq': 'hero', 'guriga': 'hero', 'nolosha': 'hero'
+      };
+      
+      let found = false;
+      for (const [key, value] of Object.entries(searchMap)) {
+        if (query.includes(key)) {
+          scrollToSection(value);
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        showToast('Waan ka xumahay, lama helin: ' + query);
+      }
+    }
+
+    document.getElementById('search-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        performSearch(e.target.value);
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('mobile-search-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        performSearch(e.target.value);
+        e.target.value = '';
+        mobileMenu.classList.add('mobile-menu-hidden');
+        mobileMenu.classList.remove('mobile-menu-visible');
+        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+      }
+    });
+
+    // ========== COUNTER ANIMATION ==========
+    function animateCounter(element, target, duration = 2000) {
+      const start = 0;
+      const increment = target / (duration / 16);
+      let current = start;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          element.textContent = target.toLocaleString();
+          clearInterval(timer);
+        } else {
+          element.textContent = Math.floor(current).toLocaleString();
+        }
+      }, 16);
+    }
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const statDonors = document.getElementById('stat-donors');
+        const statLives = document.getElementById('stat-lives');
+        if (statDonors) animateCounter(statDonors, 20450);
+        if (statLives) animateCounter(statLives, 14280);
+      }, 500);
+    });
+
+    // ========== INITIALIZE AOS & SWIPER ==========
+    AOS.init({ duration: 1000, once: true, offset: 30 });
+    
+    var swiper = new Swiper(".ultraSwiper", {
+      slidesPerView: 1,
+      spaceBetween: 10,
+      loop: true,
+      navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+      pagination: { el: ".swiper-pagination", clickable: true },
+      breakpoints: {
+        640: { slidesPerView: 1.2, spaceBetween: 15 },
+        1024: { slidesPerView: 2.5, spaceBetween: 20 },
+      },
+      autoplay: { delay: 5000, disableOnInteraction: false },
+    });
+
+    // Close modals on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeCalculator();
+      }
+    });
+  </script>
+</body>
+</html>
